@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Revista Electrónica - Derecho Informático</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Segoe UI,sans-serif;
+scroll-behavior:smooth;
+}
+
+body{
+background:#0d1117;
+color:white;
+display:flex;
+transition:.5s;
+}
+
+.dark{
+background:#f5f5f5;
+color:black;
+}
+
+.sidebar{
+width:250px;
+height:100vh;
+position:fixed;
+background:#161b22;
+padding:20px;
+overflow:auto;
+border-right:2px solid #00b4d8;
+}
+
+.sidebar h2{
+text-align:center;
+margin-bottom:20px;
+color:#00b4d8;
+}
+
+.sidebar a{
+display:block;
+padding:12px;
+margin:8px 0;
+color:white;
+text-decoration:none;
+border-radius:10px;
+transition:.3s;
+}
+
+.sidebar a:hover{
+background:#00b4d8;
+transform:translateX(8px);
+}
+
+.content{
+margin-left:270px;
+padding:30px;
+width:100%;
+}
+
+.hero{
+height:400px;
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+text-align:center;
+border-radius:20px;
+
+background:
+linear-gradient(
+rgba(0,0,0,.6),
+rgba(0,0,0,.6)
+),
+url("./imagenes/fondo.jpg");
+
+background-size:cover;
+background-position:center;
+
+margin-bottom:30px;
+}
+
+.hero h1{
+font-size:50px;
+margin-bottom:15px;
+}
+
+.hero p{
+width:70%;
+font-size:20px;
+}
+
+section{
+background:#161b22;
+padding:25px;
+border-radius:20px;
+margin-bottom:30px;
+box-shadow:0 0 15px rgba(0,180,216,.2);
+animation:aparecer 1s;
+}
+
+.dark section{
+background:white;
+}
+
+@keyframes aparecer{
+
+from{
+opacity:0;
+transform:translateY(50px);
+}
+
+to{
+opacity:1;
+transform:translateY(0);
+}
+
+}
+
+img{
+max-width:70%;
+height:auto;
+display:block;
+margin:20px auto;
+border-radius:15px;
+transition:.5s;
+cursor:pointer;
+}
+
+img:hover{
+transform:scale(1.05);
+}
+
+h2{
+color:#00b4d8;
+margin-bottom:15px;
+}
+
+.card{
+background:#1e293b;
+padding:15px;
+margin-top:15px;
+border-radius:15px;
+transition:.5s;
+}
+
+.card:hover{
+transform:translateY(-10px);
+}
+
+.boton{
+padding:12px;
+border:none;
+border-radius:10px;
+background:#00b4d8;
+color:white;
+cursor:pointer;
+margin-top:15px;
+}
+
+.oculto{
+display:none;
+}
+
+.tema{
+position:fixed;
+top:20px;
+right:20px;
+padding:10px;
+border:none;
+border-radius:10px;
+cursor:pointer;
+z-index:1000;
+}
+
+.barra{
+position:fixed;
+top:0;
+left:0;
+height:5px;
+background:#00b4d8;
+width:0%;
+z-index:999;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="barra" id="barra"></div>
+
+<button class="tema" onclick="modo()">
+Cambiar tema
+</button>
+
+<div class="sidebar">
+
+<h2>ÍNDICE</h2>
+
+<a href="#intro">Introducción</a>
+<a href="#penal">Derecho Penal</a>
+<a href="#civil">Derecho Civil</a>
+<a href="#trabajo">Derecho Trabajo</a>
+<a href="#mercantil">Derecho Mercantil</a>
+<a href="#constitucional">Derecho Constitucional</a>
+<a href="#firma">Firma Electrónica</a>
+<a href="#conclusion">Conclusiones</a>
+
+</div>
+
+<div class="content">
+
+<div class="hero">
+<h1>DERECHO INFORMÁTICO</h1>
+<p>
+La relación entre las ramas del derecho y el impacto de las tecnologías en la sociedad moderna.
+</p>
+</div>
+
+<section id="intro">
+
+<h2>Introducción</h2>
+
+<p>
+El Derecho Informático estudia y regula las normas relacionadas con tecnologías digitales e internet, analizando el impacto de los avances tecnológicos en el ámbito legal para garantizar la protección de datos, la seguridad en el comercio electrónico y el castigo de los ciberdelitos.
+</p>
+
+<a href="introduccion.html">
+<img src="./imagenes/1.jpg">
+</a>
+
+</section>
+
+<section id="penal">
+
+<h2>Derecho Penal</h2>
+
+<p>
+El Derecho Penal regula los delitos informáticos y sus sanciones, tipificando las conductas ilícitas cometidas a través de medios digitales para proteger la seguridad de los sistemas, la privacidad de los usuarios y el patrimonio económico en el ciberespacio.
+</p>
+
+<a href="penal.html">
+<img src="./imagenes/2.jpg">
+</a>
+
+<button class="boton" onclick="mostrar('ejemplo1')">
+Ver áreas de impacto
+</button>
+
+<div id="ejemplo1" class="oculto">
+
+<div class="card">
+Malware y ransomware
+</div>
+
+<div class="card">
+Fraudes electrónicos
+</div>
+
+<div class="card">
+Robo de identidad
+</div>
+
+</div>
+
+</section>
+
+<section id="civil">
+
+<h2>Derecho Civil</h2>
+
+<p>
+El Derecho Civil regula las relaciones jurídicas y los contratos digitales, adaptando las figuras tradicionales de las obligaciones al entorno virtual para garantizar la validez legal de los acuerdos en línea y la seguridad de las transacciones comerciales electrónicas.
+</p>
+
+<a href="civil.html">
+<img src="./imagenes/7.jpg">
+</a>
+
+</section>
+
+<section id="trabajo">
+
+<h2>Derecho de Trabajo</h2>
+
+<p>
+El Derecho del Trabajo regula el teletrabajo y los derechos laborales digitales, estableciendo las condiciones de las modalidades a distancia para garantizar el respeto a la jornada laboral, la seguridad social y el derecho a la desconexión digital de los empleados.
+</p>
+
+<a href="trabajo.html">
+<img src="./imagenes/6.jpg">
+</a>
+
+</section>
+
+<section id="mercantil">
+
+<h2>Derecho Mercantil</h2>
+
+<p>
+El Derecho Mercantil regula el comercio electrónico y las transacciones digitales, estableciendo el marco legal para las empresas virtuales, los títulos de crédito electrónicos y los contratos de intercambio masivo de bienes y servicios en el mercado digital.
+</p>
+
+<a href="mercantil.html">
+<img src="./imagenes/5.jpg">
+</a>
+
+</section>
+
+<section id="constitucional">
+
+<h2>Derecho Constitucional</h2>
+
+<p>
+El Derecho Constitucional protege los derechos fundamentales digitales, garantizando que la Carta Magna ampare las libertades de los ciudadanos en el ciberespacio, tales como la privacidad de los datos, el acceso libre a internet y la inviolabilidad de las comunicaciones electrónicas.
+</p>
+
+<a href="constitucional.html">
+<img src="./imagenes/3.jpg">
+</a>
+
+</section>
+
+<section id="firma">
+
+<h2>Firma Electrónica</h2>
+
+<p>
+La Firma Electrónica permite validar documentos digitales, asociando la identidad del firmante al archivo de manera matemática para garantizar la autenticidad, la integridad del contenido y su pleno valor legal sin necesidad de usar papel.
+</p>
+
+<a href="firma.html">
+<img src="./imagenes/4.jpg">
+</a>
+
+<button class="boton"
+onclick="alert('Documento firmado correctamente')">
+
+Firmar documento
+
+</button>
+
+</section>
+
+<section id="conclusion">
+
+<h2>Conclusiones</h2>
+
+<p>
+En conclusión, la tecnología y el derecho evolucionan constantemente, exigiendo una actualización jurídica continua para adaptar las leyes tradicionales a los nuevos desafíos digitales y asegurar un ciberespacio seguro, justo y regulado para toda la sociedad.
+</p>
+
+</section>
+
+</div>
+
+<script>
+
+function mostrar(id){
+
+let x=document.getElementById(id);
+
+if(x.style.display=="block")
+x.style.display="none";
+
+else
+x.style.display="block";
+
+}
+
+function modo(){
+
+document.body.classList.toggle("dark");
+
+}
+
+window.onscroll=function(){
+
+let winScroll=
+document.body.scrollTop||
+document.documentElement.scrollTop;
+
+let height=
+document.documentElement.scrollHeight-
+document.documentElement.clientHeight;
+
+let scrolled=
+(winScroll/height)*100;
+
+document.getElementById("barra").style.width=
+scrolled+"%";
+
+}
+
+</script>
+
+</body>
+</html>
